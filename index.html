@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>360 View Interior - Multi Scene</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pannellum/build/pannellum.css"/>
+  <script src="https://cdn.jsdelivr.net/npm/pannellum/build/pannellum.js"></script>
+  <style>
+    body{margin:0;font-family:sans-serif;background:#f5f5f5}
+    header{padding:12px;background:#0ea5a4;color:white;text-align:center}
+    #panorama{width:100%;height:80vh}
+    .menu{display:flex;justify-content:center;gap:12px;padding:12px;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,0.1)}
+    .menu button{padding:8px 14px;border:none;border-radius:6px;cursor:pointer;background:#0ea5a4;color:white;font-weight:600}
+    .menu button:hover{background:#089c9a}
+  </style>
+</head>
+<body>
+
+  <header>
+    <h2>Virtual Tour Interior</h2>
+  </header>
+
+  <div class="menu">
+    <button onclick="loadRoom('ruangtamu')">Ruang Tamu</button>
+    <button onclick="loadRoom('dapur')">Dapur</button>
+    <button onclick="loadRoom('kamartidur')">Kamar Tidur</button>
+  </div>
+
+  <div id="panorama"></div>
+
+  <script>
+    let viewer = pannellum.viewer('panorama', {
+      default: {
+        firstScene: 'ruangtamu',
+        autoLoad: true
+      },
+      scenes: {
+        ruangtamu: {
+          type: 'equirectangular',
+          panorama: 'assets/ruangtamu.jpg'
+        },
+        dapur: {
+          type: 'equirectangular',
+          panorama: 'assets/dapur.jpg'
+        },
+        kamartidur: {
+          type: 'equirectangular',
+          panorama: 'assets/kamartidur.jpg'
+        }
+      }
+    });
+
+    function loadRoom(sceneName){
+      viewer.loadScene(sceneName);
+    }
+  </script>
+
+</body>
+</html>
